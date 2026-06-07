@@ -24,6 +24,10 @@
       "Bash(rm -rf ~:*)"
     ]
   },
+  "statusLine": {
+    "type": "command",
+    "command": "D:/GOUZI/Anaconda/python.exe -c \"import sys,json; d=json.load(sys.stdin); cwd=d.get('cwd','?').split(chr(92))[-1] if d.get('cwd') else '?'; model=d.get('model','?'); ctx=d.get('contextWindowRemaining', d.get('contextRemaining', '')); pct=str(ctx) if isinstance(ctx,(int,float)) else ''; print(f'{cwd} | {model} | {pct}%' if pct else f'{cwd} | {model}')\""
+  },
   "hooks": {},
   "env": {}
 }
