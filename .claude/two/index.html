@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LI WEI — Photographer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+/* ── RESET ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{background:#0d0d0d;color:#e8e4dc;font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;line-height:1.6;overflow-x:hidden}
+
+/* ── NOISE OVERLAY ── */
+.noise-overlay{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;opacity:.035;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:200px 200px}
+
+/* ── CUSTOM CURSOR ── */
+.cursor{position:fixed;width:40px;height:40px;border:1px solid rgba(232,228,220,.4);border-radius:50%;pointer-events:none;z-index:10000;transform:translate(-50%,-50%);transition:width .3s,height .3s,border-color .3s;mix-blend-mode:difference}
+.cursor.active{width:80px;height:80px;border-color:rgba(212,175,55,.6)}
+@media(hover:none){.cursor{display:none}}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:2rem 4rem;display:flex;justify-content:space-between;align-items:center;mix-blend-mode:difference}
+nav .logo{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:900;letter-spacing:.15em;color:#fff;text-decoration:none}
+nav .nav-links{display:flex;gap:2.5rem;list-style:none}
+nav .nav-links a{color:#fff;text-decoration:none;font-family:'DM Sans',sans-serif;font-size:.7rem;font-weight:400;letter-spacing:.2em;text-transform:uppercase;position:relative;padding-bottom:4px}
+nav .nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:#d4af37;transition:width .4s cubic-bezier(.25,.1,.25,1)}
+nav .nav-links a:hover::after{width:100%}
+
+@media(max-width:768px){
+  nav{padding:1.5rem 1.5rem}
+  nav .nav-links{display:none}
+}
+
+/* ── HERO ── */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:6rem 4rem 4rem}
+.hero-bg{position:absolute;inset:0;z-index:-1}
+.hero-bg img{width:100%;height:100%;object-fit:cover;filter:brightness(.35) saturate(.6)}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,13,13,.3) 0%,rgba(13,13,13,.7) 60%,#0d0d0d 100%)}
+.hero-content{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:end;width:100%;max-width:1400px;margin:0 auto}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(3.5rem,8vw,7rem);font-weight:900;line-height:.95;letter-spacing:-.02em;color:#fff;opacity:0;animation:revealUp .8s cubic-bezier(.25,.1,.25,1) .2s forwards}
+.hero-title span{display:block;font-style:italic;font-weight:400;color:#d4af37;font-size:.55em;margin-top:.15em;letter-spacing:0}
+.hero-meta{opacity:0;animation:revealUp .8s cubic-bezier(.25,.1,.25,1) .5s forwards}
+.hero-meta .tag{font-family:'DM Sans',sans-serif;font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;color:#d4af37;margin-bottom:1rem}
+.hero-meta p{font-size:1.25rem;color:rgba(232,228,220,.7);max-width:320px;line-height:1.7;margin-bottom:2rem}
+.hero-meta .btn{display:inline-block;font-family:'DM Sans',sans-serif;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:#fff;text-decoration:none;border-bottom:2px solid #d4af37;padding-bottom:6px;transition:all .3s}
+.hero-meta .btn:hover{color:#d4af37;padding-bottom:10px}
+
+@keyframes revealUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+
+@media(max-width:900px){
+  .hero{padding:5rem 1.5rem 3rem}
+  .hero-content{grid-template-columns:1fr;gap:2rem}
+  .hero-title{font-size:3rem}
+}
+
+/* ── SCROLL INDICATOR ── */
+.scroll-indicator{position:absolute;bottom:3rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;opacity:.5;animation:bob 2s ease-in-out infinite}
+.scroll-indicator span{font-family:'DM Sans',sans-serif;font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;color:#e8e4dc}
+.scroll-indicator .line{width:1px;height:40px;background:linear-gradient(to bottom,#d4af37,transparent)}
+@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+
+/* ── SECTION TITLES ── */
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,5vw,4rem);font-weight:900;letter-spacing:-.01em;color:#fff;margin-bottom:3rem}
+.section-title em{font-style:italic;font-weight:400;color:#d4af37}
+.section-label{font-family:'DM Sans',sans-serif;font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;color:#d4af37;margin-bottom:1rem}
+
+/* ── FEATURED GRID ── */
+.featured{padding:6rem 4rem}
+.featured .grid{display:grid;grid-template-columns:1.5fr 1fr;gap:1.5rem;max-width:1400px;margin:0 auto}
+.featured .grid .item{position:relative;overflow:hidden;cursor:pointer;opacity:0;transform:translateY(30px);transition:opacity .6s,transform .6s}
+.featured .grid .item.visible{opacity:1;transform:translateY(0)}
+.featured .grid .item:nth-child(1){grid-row:span 2}
+.featured .grid .item:nth-child(2){transition-delay:.1s}
+.featured .grid .item:nth-child(3){transition-delay:.2s}
+.featured .grid .item img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.25,.1,.25,1);filter:brightness(.85)}
+.featured .grid .item:hover img{transform:scale(1.05)}
+.featured .grid .item .caption{position:absolute;bottom:0;left:0;right:0;padding:2rem;background:linear-gradient(to top,rgba(13,13,13,.9),transparent);opacity:0;transform:translateY(10px);transition:all .4s}
+.featured .grid .item:hover .caption{opacity:1;transform:translateY(0)}
+.featured .grid .item .caption h3{font-family:'Playfair Display',serif;font-size:1.5rem;color:#fff;margin-bottom:.25rem}
+.featured .grid .item .caption span{font-family:'DM Sans',sans-serif;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:#d4af37}
+
+@media(max-width:768px){
+  .featured{padding:3rem 1.5rem}
+  .featured .grid{grid-template-columns:1fr}
+}
+
+/* ── EDITORIAL SPREAD ── */
+.spread{padding:6rem 4rem;max-width:1400px;margin:0 auto}
+.spread-inner{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
+.spread-image{position:relative;overflow:hidden}
+.spread-image img{width:100%;display:block;filter:brightness(.9);transition:transform .6s cubic-bezier(.25,.1,.25,1)}
+.spread-image:hover img{transform:scale(1.03)}
+.spread-image .frame{position:absolute;top:-12px;left:-12px;right:12px;bottom:12px;border:1px solid rgba(212,175,55,.3);pointer-events:none}
+.spread-text .number{font-family:'Playfair Display',serif;font-size:6rem;font-weight:900;color:rgba(212,175,55,.15);line-height:1;margin-bottom:-2rem}
+.spread-text blockquote{font-family:'Playfair Display',serif;font-size:2rem;font-style:italic;color:#fff;line-height:1.3;margin:1.5rem 0}
+.spread-text p{font-size:1.1rem;color:rgba(232,228,220,.65);line-height:1.8;margin-bottom:1.5rem}
+
+@media(max-width:900px){
+  .spread{padding:3rem 1.5rem}
+  .spread-inner{grid-template-columns:1fr;gap:3rem}
+  .spread-text blockquote{font-size:1.5rem}
+}
+
+/* ── HORIZONTAL SCROLL GALLERY ── */
+.gallery-scroll{padding:4rem 0}
+.gallery-scroll .track{display:flex;gap:1.5rem;overflow-x:auto;padding:0 4rem;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.gallery-scroll .track::-webkit-scrollbar{display:none}
+.gallery-scroll .track .card{flex:0 0 clamp(280px,35vw,500px);scroll-snap-align:start}
+.gallery-scroll .track .card img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:brightness(.85);transition:filter .3s}
+.gallery-scroll .track .card:hover img{filter:brightness(1)}
+.gallery-scroll .track .card .info{padding:1rem 0}
+.gallery-scroll .track .card .info h4{font-family:'Playfair Display',serif;font-size:1.2rem;color:#fff}
+.gallery-scroll .track .card .info span{font-family:'DM Sans',sans-serif;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:#d4af37}
+
+/* ── PULL QUOTE SECTION ── */
+.pull-quote{padding:8rem 4rem;text-align:center;max-width:900px;margin:0 auto}
+.pull-quote .mark{font-family:'Playfair Display',serif;font-size:10rem;color:#d4af37;line-height:.4;opacity:.6}
+.pull-quote q{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.5rem);font-style:italic;color:#fff;line-height:1.3;display:block;margin:2rem 0}
+.pull-quote .attribution{font-family:'DM Sans',sans-serif;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(232,228,220,.5)}
+
+@media(max-width:768px){
+  .pull-quote{padding:4rem 1.5rem}
+}
+
+/* ── SERVICES ── */
+.services{padding:6rem 4rem;max-width:1400px;margin:0 auto}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem}
+.services-grid .svc{border-top:1px solid rgba(232,228,220,.15);padding-top:1.5rem;opacity:0;transform:translateY(20px);transition:opacity .5s,transform .5s}
+.services-grid .svc.visible{opacity:1;transform:translateY(0)}
+.services-grid .svc:nth-child(1){transition-delay:0s}
+.services-grid .svc:nth-child(2){transition-delay:.1s}
+.services-grid .svc:nth-child(3){transition-delay:.2s}
+.services-grid .svc .icon{font-size:2rem;margin-bottom:1rem}
+.services-grid .svc h4{font-family:'Playfair Display',serif;font-size:1.4rem;color:#fff;margin-bottom:.75rem}
+.services-grid .svc p{font-size:1rem;color:rgba(232,228,220,.6);line-height:1.7}
+
+@media(max-width:768px){
+  .services{padding:3rem 1.5rem}
+  .services-grid{grid-template-columns:1fr;gap:2rem}
+}
+
+/* ── CONTACT ── */
+.contact{padding:8rem 4rem;background:linear-gradient(to bottom,#0d0d0d,#111)}
+.contact-inner{max-width:800px;margin:0 auto;text-align:center}
+.contact h2{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,5vw,4rem);color:#fff;margin-bottom:1.5rem}
+.contact p{font-size:1.15rem;color:rgba(232,228,220,.6);line-height:1.8;margin-bottom:3rem}
+.contact .email{font-family:'Playfair Display',serif;font-size:2.5rem;color:#d4af37;text-decoration:none;border-bottom:2px solid transparent;transition:border-color .3s}
+.contact .email:hover{border-color:#d4af37}
+.contact .social{display:flex;justify-content:center;gap:2rem;margin-top:3rem}
+.contact .social a{font-family:'DM Sans',sans-serif;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(232,228,220,.5);text-decoration:none;transition:color .3s}
+.contact .social a:hover{color:#d4af37}
+
+/* ── FOOTER ── */
+footer{padding:3rem 4rem;border-top:1px solid rgba(232,228,220,.08);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+footer .copy{font-family:'DM Sans',sans-serif;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(232,228,220,.3)}
+footer .back-top{font-family:'DM Sans',sans-serif;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:#d4af37;text-decoration:none;transition:opacity .3s}
+footer .back-top:hover{opacity:.7}
+
+@media(max-width:768px){
+  .contact{padding:4rem 1.5rem}
+  .contact .email{font-size:1.5rem}
+  footer{padding:2rem 1.5rem}
+}
+
+/* ── INTERSECTION OBSERVER UTILITY ── */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s cubic-bezier(.25,.1,.25,1),transform .7s cubic-bezier(.25,.1,.25,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<div class="noise-overlay"></div>
+<div class="cursor"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">L/W</a>
+  <ul class="nav-links">
+    <li><a href="#work">作品</a></li>
+    <li><a href="#about">关于</a></li>
+    <li><a href="#services">服务</a></li>
+    <li><a href="#contact">联系</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1554048612-b6a482bc67e5?w=1920&q=80" alt="Hero background">
+  </div>
+  <div class="hero-content">
+    <h1 class="hero-title">
+      光影之间<span>Capturing light & shadow</span>
+    </h1>
+    <div class="hero-meta">
+      <div class="tag">Editorial Photography</div>
+      <p>以镜头为笔，在光与影的交界处书写故事。专注于人像、时尚与艺术摄影。</p>
+      <a href="#work" class="btn">探索作品 →</a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="line"></div>
+  </div>
+</section>
+
+<!-- FEATURED WORK -->
+<section class="featured" id="work">
+  <div class="section-label">精选作品</div>
+  <h2 class="section-title">Featured <em>Work</em></h2>
+  <div class="grid">
+    <div class="item">
+      <img src="https://images.unsplash.com/photo-1531746790090-1a0d3dae52bb?w=800&q=80" alt="Portrait in shadow">
+      <div class="caption"><h3>暗影肖像</h3><span>Portrait Series</span></div>
+    </div>
+    <div class="item">
+      <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80" alt="Fashion editorial">
+      <div class="caption"><h3>都市风尚</h3><span>Fashion Editorial</span></div>
+    </div>
+    <div class="item">
+      <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=600&q=80" alt="Fine art">
+      <div class="caption"><h3>静谧之境</h3><span>Fine Art</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- EDITORIAL SPREAD -->
+<section class="spread reveal" id="about">
+  <div class="spread-inner">
+    <div class="spread-image">
+      <img src="https://images.unsplash.com/photo-1452587925148-ce544e77e70d?w=700&q=80" alt="Photographer at work">
+      <div class="frame"></div>
+    </div>
+    <div class="spread-text">
+      <div class="number">01</div>
+      <div class="section-label">关于我</div>
+      <blockquote>"摄影是将瞬间凝固成永恒的魔法。"</blockquote>
+      <p>李维，独立摄影师，现居上海。十年间足迹遍布三十余个国家，用镜头捕捉那些被忽视的微妙瞬间。曾与 VOGUE、ELLE、GQ 等国际刊物合作，作品在巴黎、东京、纽约等地展出。</p>
+      <p>我的创作始终围绕着人与空间的关系——在快节奏的都市生活中寻找诗意的停顿。每一次快门，都是与光影的一次对话。</p>
+      <a href="#contact" class="btn">合作邀约 →</a>
+    </div>
+  </div>
+</section>
+
+<!-- HORIZONTAL GALLERY -->
+<section class="gallery-scroll">
+  <div class="section-label" style="padding:0 4rem">项目精选</div>
+  <h2 class="section-title" style="padding:0 4rem;margin-bottom:2rem">Recent <em>Projects</em></h2>
+  <div class="track">
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=500&q=80" alt="Project 1">
+      <div class="info"><h4>镜花水月</h4><span>VOGUE China · 2025</span></div>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=500&q=80" alt="Project 2">
+      <div class="info"><h4>流光溢彩</h4><span>ELLE · 2025</span></div>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=500&q=80" alt="Project 3">
+      <div class="info"><h4>静谧诗篇</h4><span>Personal Project · 2024</span></div>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=500&q=80" alt="Project 4">
+      <div class="info"><h4>都市浮影</h4><span>GQ · 2024</span></div>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500&q=80" alt="Project 5">
+      <div class="info"><h4>素色时光</h4><span>Exhibition · 2024</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PULL QUOTE -->
+<section class="pull-quote reveal">
+  <div class="mark">"</div>
+  <q>对我来说，摄影不是观看，而是感受。如果你感受不到，那么没有人能从你的照片中感受到任何东西。</q>
+  <div class="attribution">— Don McCullin</div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-label">服务项目</div>
+  <h2 class="section-title">What I <em>Offer</em></h2>
+  <div class="services-grid">
+    <div class="svc">
+      <div class="icon">📷</div>
+      <h4>时尚 editorial 拍摄</h4>
+      <p>为杂志、品牌提供完整的创意策划与拍摄执行。从前期的 mood board 到后期的精修调色，每一个环节都追求极致的视觉表达。</p>
+    </div>
+    <div class="svc">
+      <div class="icon">🎬</div>
+      <h4>商业广告摄影</h4>
+      <p>为品牌量身定制视觉解决方案。无论是产品静物、场景大片还是 lifestyle 拍摄，都以独到的审美赋予品牌独特的视觉语言。</p>
+    </div>
+    <div class="svc">
+      <div class="icon">🖼️</div>
+      <h4>艺术项目合作</h4>
+      <p>与艺术家、设计师、建筑师跨界合作，将摄影作为当代艺术的媒介，探索影像表达的更多可能性。作品可参与展览与出版。</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact reveal" id="contact">
+  <div class="contact-inner">
+    <div class="section-label">联系方式</div>
+    <h2>Let's <em>Create</em> Together</h2>
+    <p>无论你是品牌方、杂志编辑、还是对摄影充满热情的个人——如果你被我的作品所打动，欢迎随时联系。让我们一起创造令人难忘的影像。</p>
+    <a href="mailto:hello@liwei.photo" class="email">hello@liwei.photo</a>
+    <div class="social">
+      <a href="#">Instagram</a>
+      <a href="#">小红书</a>
+      <a href="#">Behance</a>
+      <a href="#">微博</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="copy">© 2026 LI WEI PHOTOGRAPHY. All rights reserved.</span>
+  <a href="#" class="back-top">↑ Back to top</a>
+</footer>
+
+<script>
+// ── CUSTOM CURSOR ──
+const cursor=document.querySelector('.cursor');
+if(window.matchMedia('(hover:hover)').matches){
+  document.addEventListener('mousemove',e=>{cursor.style.left=e.clientX+'px';cursor.style.top=e.clientY+'px'});
+  document.querySelectorAll('a,button,.item,.card').forEach(el=>{
+    el.addEventListener('mouseenter',()=>cursor.classList.add('active'));
+    el.addEventListener('mouseleave',()=>cursor.classList.remove('active'));
+  });
+}
+
+// ── INTERSECTION OBSERVER ──
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      // For grid items inside featured
+      if(e.target.classList.contains('grid')){
+        e.target.querySelectorAll('.item').forEach(i=>i.classList.add('visible'));
+      }
+    }
+  });
+},{threshold:.15,rootMargin:'0px 0px -50px 0px'});
+
+// Observe reveal elements
+document.querySelectorAll('.reveal,.grid,.svc').forEach(el=>observer.observe(el));
+
+// Observe featured grid
+const featuredGrid=document.querySelector('.featured .grid');
+if(featuredGrid)observer.observe(featuredGrid);
+
+// ── PARALLAX ON HERO ──
+window.addEventListener('scroll',()=>{
+  const scrolled=window.pageYOffset;
+  const heroBg=document.querySelector('.hero-bg img');
+  if(heroBg)heroBg.style.transform=`translateY(${scrolled*.4}px)`;
+});
+
+// ── SMOOTH SCROLL FOR NAV ──
+document.querySelectorAll('a[href^="#"]').forEach(anchor=>{
+  anchor.addEventListener('click',function(e){
+    e.preventDefault();
+    const target=document.querySelector(this.getAttribute('href'));
+    if(target)target.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
+</script>
+</body>
+</html>
